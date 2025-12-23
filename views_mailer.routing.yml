@@ -1,0 +1,16 @@
+views_mailer.send_form:
+  path: '/admin/views-mailer/send'
+  defaults:
+    _form: '\Drupal\views_mailer\Form\MailerForm'
+    _title: 'Send Mail to View'
+  requirements:
+    _permission: 'administer site configuration'
+
+# views_mailer.render_newsletter:
+#   path: '/newsletter/render/{node}'
+#   defaults:
+#     _controller: '\Drupal\views_mailer\Controller\NewsletterRenderController::render'
+#     _title: 'Newsletter Preview'
+#   requirements:
+#     _permission: 'access content'
+#     node: \d+
