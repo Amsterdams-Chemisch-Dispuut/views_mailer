@@ -12,9 +12,10 @@ use Drupal\Core\Mail\MailManagerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\user\UserInterface;
 use Drupal\Core\Entity\EntityOwnerInterface;
+use Drupal\node\NodeInterface;
 
 /**
- * Sends a custom email to users (or entity authors).
+ * Sends a custom email to users, subscribers (nodes), or entity authors.
  *
  * @Action(
  * id = "views_mailer_send_custom_email",
@@ -42,58 +43,66 @@ class SendCustomEmail extends ActionBase implements ContainerFactoryPluginInterf
     );
   }
 
-/**
+  /**
    * {@inheritdoc}
    */
   public function execute($entity = NULL) {
-    // 1. Determine the recipient User.
-    $user = NULL;
+    $email = NULL;
+    $langcode = \Drupal::languageManager()->getDefaultLanguage()->getId();
+    $token_data = [];
 
+    // 1. Check if entity is a User
     if ($entity instanceof UserInterface) {
-      $user = $entity;
+      $email = $entity->getEmail();
+      $langcode = $entity->getPreferredLangcode();
+      $token_data['user'] = $entity;
     }
+    // 2. Check if entity is a "Newsletter Subscriber" Node
+    elseif ($entity instanceof NodeInterface && $entity->getType() === 'newsletter_subscriber') {
+      if ($entity->hasField('field_mail') && !$entity->get('field_mail')->isEmpty()) {
+        $email = $entity->get('field_mail')->value;
+        $token_data['node'] = $entity;
+      }
+    }
+    // 3. Fallback: Check if entity has an Owner (Author)
     elseif ($entity instanceof EntityOwnerInterface) {
       $user = $entity->getOwner();
+      if ($user) {
+        $email = $user->getEmail();
+        $langcode = $user->getPreferredLangcode();
+        $token_data['user'] = $user;
+        $token_data[$entity->getEntityTypeId()] = $entity;
+      }
     }
 
-    if (!$user || !$user->getEmail()) {
+    if (empty($email)) {
       return;
     }
 
-    // 2. Prepare Token Data.
-    $token_data = ['user' => $user];
-    if ($entity->getEntityTypeId() !== 'user') {
-      $token_data[$entity->getEntityTypeId()] = $entity;
-    }
-
-    // 3. Get Configuration.
+    // 4. Get Configuration
     $subject_raw = $this->configuration['subject'] ?? '';
     $body_raw = $this->configuration['message'] ?? '';
 
-    // 4. Replace Tokens.
+    // 5. Replace Tokens
     $subject = $this->token->replace($subject_raw, $token_data, ['clear' => TRUE]);
     $body = $this->token->replace($body_raw, $token_data, ['clear' => TRUE]);
 
-    // 5. Convert newlines to HTML breaks.
-    // Since hook_mail sets text/html, we must convert \n to <br>.
+    // 6. Convert newlines to HTML
     $body_html = nl2br($body);
 
-    // 6. Send Mail.
+    // 7. Send Mail
     $params = [
       'subject' => $subject,
       'message' => $body_html,
     ];
 
-    $langcode = $user->getPreferredLangcode();
-    $to = $user->getEmail();
-
-    $this->mailManager->mail('views_mailer', 'send_post', $to, $langcode, $params);
+    $this->mailManager->mail('views_mailer', 'send_post', $email, $langcode, $params);
   }
+
   /**
    * {@inheritdoc}
    */
   public function access($object, AccountInterface $account = NULL, $return_as_object = FALSE) {
-    // Standard access check.
     $result = $object->access('view', $account, TRUE);
     return $return_as_object ? $result : $result->isAllowed();
   }
@@ -116,7 +125,6 @@ class SendCustomEmail extends ActionBase implements ContainerFactoryPluginInterf
       '#required' => TRUE,
     ];
     
-    // Helper to show available tokens.
     if (\Drupal::moduleHandler()->moduleExists('token')) {
       $form['token_tree'] = [
         '#theme' => 'token_tree_link',

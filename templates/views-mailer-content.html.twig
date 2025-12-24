@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="x-apple-disable-message-reformatting">
+    <title>Om-de-weekmail</title>
+    <style>
+        /* --- RESET & CLIENT FIXES --- */
+        table, td { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        
+        /* GENERAL IMAGE FIX */
+        img { 
+            border: 0; 
+            height: auto; 
+            line-height: 100%; 
+            outline: none; 
+            text-decoration: none; 
+            -ms-interpolation-mode: bicubic; 
+            max-width: 100% !important; 
+            display: block; 
+        }
+
+        body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; background-color: #f6e9ff; font-family: Helvetica, Arial, sans-serif; }
+
+        /* --- MOBILE STYLES --- */
+        @media only screen and (max-width: 600px) {
+            .container { width: 100% !important; max-width: 100% !important; border-width: 5px !important; }
+            .stack-column { 
+                display: block !important; 
+                width: 100% !important; 
+                max-width: 100% !important; 
+                box-sizing: border-box;
+                padding-bottom: 20px !important;
+                padding-right: 0 !important;
+            }
+            .spacer-col { display: none !important; width: 0 !important; height: 0 !important; }
+            .mobile-padding { padding-left: 15px !important; padding-right: 15px !important; }
+            .mobile-image { width: 100% !important; height: auto !important; }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f6e9ff; font-family: Helvetica, Arial, sans-serif; color: #202020;">
+
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f6e9ff;">
+        <tr>
+            <td align="center" style="padding: 20px 0;">
+                
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" class="container" style="background-color: #ffffff; border: 11px solid #c88feb; width: 600px; max-width: 600px;">
+                    <tr>
+                        <td class="mobile-padding" style="padding: 10px 20px;">
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td align="center" style="padding-bottom: 15px;">
+                                        <img src="https://mcusercontent.com/78450add373371e1cd763c8b1/images/825d2ae4-82b7-a584-8e3a-c34495c94549.png" alt="ACD Logo" width="188" style="display: block; border: 0; max-width: 100%; height: auto;">
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td align="center" style="padding-bottom: 20px;">
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: auto;">
+                                            <tr>
+                                                <td style="padding: 0 5px;"><a href="https://linktr.ee/acdpromotie"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-link-96.png" alt="Linktree" width="32" height="32" style="display: block; width: 32px; height: 32px; max-width: 100%;"></a></td>
+                                                <td style="padding: 0 5px;"><a href="mailto:bestuur@acdweb.nl"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-forwardtofriend-96.png" alt="Email" width="32" height="32" style="display: block; width: 32px; height: 32px; max-width: 100%;"></a></td>
+                                                <td style="padding: 0 5px;"><a href="https://www.linkedin.com/company/ssv-acd/"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-linkedin-96.png" alt="LinkedIn" width="32" height="32" style="display: block; width: 32px; height: 32px; max-width: 100%;"></a></td>
+                                                <td style="padding: 0 5px;"><a href="https://www.instagram.com/amsterdamschemischdispuut/"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-instagram-96.png" alt="Instagram" width="32" height="32" style="display: block; width: 32px; height: 32px; max-width: 100%;"></a></td>
+                                                <td style="padding: 0 5px;"><a href="https://open.spotify.com/user/316hhieeawwr4j4rhrzwxnfvstre?si=0fb094c9ea594e41"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-spotify-96.png" alt="Spotify" width="32" height="32" style="display: block; width: 32px; height: 32px; max-width: 100%;"></a></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <div style="text-align: center; font-size: 12px; margin-bottom: 10px;">
+                                {# Use 'url' instead of 'path' for absolute links in emails #}
+                                <a href="{{ url('entity.node.canonical', {'node': node.id}) }}" style="color: #c88feb; text-decoration: underline;">View this email in your browser</a>
+                            </div>
+
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <h1 style="color: #202020; font-size: 18px; margin: 5px 0; font-family: Helvetica, Arial, sans-serif;">Om-de-weekmail // Announcements ACD</h1>
+                                <h1 style="color: #202020; font-size: 18px; margin: 5px 0; font-family: Helvetica, Arial, sans-serif;">Collegejaar 2025-2026</h1>
+                                {# Changed to node.field.value #}
+                                <h1 style="color: #202020; font-size: 18px; margin: 5px 0; font-family: Helvetica, Arial, sans-serif;">{{ node.field_weeknummers.value }}</h1>
+                            </div>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style="border-top: 5px double #c88feb; font-size: 1px; line-height: 1px;"> </td>
+                                </tr>
+                            </table>
+
+                            <div style="text-align: center; margin: 10px 0; font-style: italic; color: #202020;">
+                                --- English follows Dutch ---
+                            </div>
+
+                            <div style="text-align: justify; padding: 0 18px; color: #202020; font-size: 14px; line-height: 1.5;">
+                                <p style="margin-top: 0;">Lief lid,</p>
+                                {# Changed to node.field.value | raw #}
+                                {{ node.field_introductie_nl.value|raw }}
+                                <p>Hierbij ontvangt u ook de aankondigingen, agenda en binnengekomen vacatures van de aankomende weken.</p>
+                            </div>
+
+                            <br>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td class="stack-column" valign="top" width="200" style="vertical-align: top; width: 200px;">
+                                        <div style="border: 7px solid #c88feb; padding: 15px; background-color: #ffffff;">
+                                            <span style="color: #c88feb; font-weight: bold; font-size: 17px; display: block; margin-bottom: 10px;">Agenda</span>
+                                            
+                                            <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                                {{ node.field_agenda_nl.value|raw }}
+                                            </div>
+
+                                            <div style="border-top: 1px solid #ddd; margin: 10px 0;"></div>
+                                            
+                                            <span style="color: #c88feb; font-weight: bold; font-size: 17px; display: block; margin-bottom: 10px;">Wist je dat...</span>
+                                            <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                                {{ node.field_weetje.value|raw }}
+                                            </div>
+
+                                            <div style="border-top: 1px solid #ddd; margin: 10px 0;"></div>
+                                            
+                                            <span style="color: #c88feb; font-weight: bold; font-size: 17px; display: block; margin-bottom: 10px;">Diensten</span>
+                                            <p style="margin:0 0 10px 0; font-size: 14px; color: #202020;">Het bestuur draait diensten in de ACD-kamers op de onderstaande momenten:</p>
+                                            <p style="margin:0 0 10px 0; font-size: 14px; color: #202020;"><strong>| UvA (A0.09)<br>12:00-13:00</strong></p>
+                                            <p style="margin:0 0 10px 0; font-size: 14px; color: #202020;"><strong>| VU (WN-KA.371):<br>12:45 - 13:30</strong></p>
+                                            <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                                {{ node.field_diensten_nl.value|raw }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    
+                                    <td class="spacer-col" width="20" style="width: 20px; font-size: 1px; line-height: 1px;"> </td>
+                                    
+                                    <td class="stack-column" valign="top" width="340" style="vertical-align: top; width: 340px;">
+                                        <div style="border: 7px solid #c88feb; padding: 15px; background-color: #ffffff;">
+                                            <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                                {{ node.field_content_nl.value|raw }}
+                                            </div>
+                                            
+                                            <div style="border-top: 1px solid #ddd; margin: 10px 0;"></div>
+                                            
+                                            <div style="text-align: center;">
+                                                <span style="color: #c88feb; font-weight: bold; font-size: 17px; display: block; margin-bottom: 10px;">Meme van de Mail</span>
+                                                {% if node.field_meme.entity %}
+                                                <img src="{{ file_url(node.field_meme.entity.field_media_image.entity.uri.value) }}" alt="Meme of the Mail" style="max-width: 100%; height: auto; display: block; margin: 0 auto; border: 0;">
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <div style="border: 7px solid #c88feb; padding: 15px; margin-bottom: 20px; margin-top: 20px; background-color: #ffffff; text-align: center;">
+                                <h2 style="font-size: 22px; font-weight: bold; color: #202020; margin: 0;">Molecuul van de Mail</h2>
+                            </div>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 20px;">
+                                <tr>
+                                    <td>
+                                        <div style="text-align: justify; margin-bottom: 15px; font-size: 14px; line-height: 1.5; color: #202020;">
+                                             {{ node.field_molecuul_nl.value|raw }}
+                                        </div>
+                                        <div style="text-align: center;">
+                                             {% if node.field_molecuul_afbeelding.entity %}
+                                                <img src="{{ file_url(node.field_molecuul_afbeelding.entity.field_media_image.entity.uri.value) }}" alt="Molecule" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+                                             {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <div style="border: 7px solid #c88feb; padding: 15px; margin-bottom: 20px; background-color: #ffffff; text-align: center;">
+                                <h2 style="font-size: 22px; font-weight: bold; color: #202020; margin: 0;">Highlight van de Mail</h2>
+                            </div>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 20px;">
+                                <tr>
+                                    <td class="stack-column" valign="top" width="50%" style="width: 50%; vertical-align: top; text-align: justify; padding-right: 10px;">
+                                        <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                            {{ node.field_highlight_nl.value|raw }}
+                                        </div>
+                                    </td>
+                                    
+                                    <td class="spacer-col" width="20" style="width: 20px; font-size: 1px; line-height: 1px;"> </td>
+
+                                    <td class="stack-column" valign="top" width="50%" style="width: 50%; vertical-align: top; text-align: center;">
+                                        {% if node.field_highlight_afbeelding.entity %}
+                                        <img src="{{ file_url(node.field_highlight_afbeelding.entity.field_media_image.entity.uri.value) }}" alt="Highlight" class="mobile-image" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style="border-top: 5px double #c88feb; font-size: 1px; line-height: 1px;"> </td>
+                                </tr>
+                            </table>
+
+                            <div style="border: 7px solid #c88feb; padding: 15px; margin: 20px 0; background-color: #ffffff; text-align: center;">
+                                <h2 style="font-size: 22px; font-weight: bold; color: #202020; margin: 0;">Vacatures // Vacancies</h2>
+                            </div>
+
+                            <div style="text-align: justify; padding: 0 18px; color: #202020; font-size: 14px; line-height: 1.5;">
+                                {{ node.field_vacatures.value|raw }}
+                            </div>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 20px 0;">
+                                <tr>
+                                    <td style="border-top: 5px double #c88feb; font-size: 1px; line-height: 1px;"> </td>
+                                </tr>
+                            </table>
+
+                            <div style="text-align: center; margin-bottom: 10px; font-style: italic; color: #202020;">
+                                --- English version ---
+                            </div>
+
+                            <div style="text-align: justify; padding: 0 18px; color: #202020; font-size: 14px; line-height: 1.5;">
+                                <p style="margin-top: 0;">Dear member,</p>
+                                {{ node.field_introductie_en.value|raw }}
+                                <p>Hereby you also receive the announcements, biweekly agenda, and vacancies (see above) of the upcoming two weeks.</p>
+                            </div>
+
+                            <br>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td class="stack-column" valign="top" width="200" style="vertical-align: top; width: 200px;">
+                                        <div style="border: 7px solid #c88feb; padding: 15px; background-color: #ffffff;">
+                                            <span style="color: #c88feb; font-weight: bold; font-size: 17px; display: block; margin-bottom: 10px;">Calendar</span>
+                                            <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                                {{ node.field_agenda_en.value|raw }}
+                                            </div>
+                                            
+                                            <div style="border-top: 1px solid #ddd; margin: 10px 0;"></div>
+                                            
+                                            <span style="color: #c88feb; font-weight: bold; font-size: 17px; display: block; margin-bottom: 10px;">Did you know...</span>
+                                            <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                                {{ node.field_weetje_en.value|raw }}
+                                            </div>
+                                            
+                                            <div style="border-top: 1px solid #ddd; margin: 10px 0;"></div>
+                                            
+                                            <span style="color: #c88feb; font-weight: bold; font-size: 17px; display: block; margin-bottom: 10px;">Board shifts</span>
+                                            <p style="margin:0 0 10px 0; font-size: 14px; color: #202020;">The board will run shifts in the association rooms on the following days:</p>
+                                            <p style="margin:0 0 10px 0; font-size: 14px; color: #202020;"><strong>| UvA (A0.09)<br>12:00-13:00</strong></p>
+                                            <p style="margin:0 0 10px 0; font-size: 14px; color: #202020;"><strong>| VU (WN-KA.371):<br>12:45 - 13:30</strong></p>
+                                            <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                                {{ node.field_diensten_en.value|raw }}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    
+                                    <td class="spacer-col" width="20" style="width: 20px; font-size: 1px; line-height: 1px;"> </td>
+
+                                    <td class="stack-column" valign="top" width="340" style="vertical-align: top; width: 340px;">
+                                        <div style="border: 7px solid #c88feb; padding: 15px; background-color: #ffffff;">
+                                            <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                                {{ node.field_content_en.value|raw }}
+                                            </div>
+                                            
+                                            <div style="border-top: 1px solid #ddd; margin: 10px 0;"></div>
+                                            
+                                            <div style="text-align: center;">
+                                                <span style="color: #c88feb; font-weight: bold; font-size: 17px; display: block; margin-bottom: 10px;">Meme of the Mail</span>
+                                                {% if node.field_meme.entity %}
+                                                <img src="{{ file_url(node.field_meme.entity.field_media_image.entity.uri.value) }}" alt="Meme of the Mail" style="max-width: 100%; height: auto; display: block; margin: 0 auto; border: 0;">
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <div style="border: 7px solid #c88feb; padding: 15px; margin-bottom: 20px; margin-top: 20px; background-color: #ffffff; text-align: center;">
+                                <h2 style="font-size: 22px; font-weight: bold; color: #202020; margin: 0;">Molecule of the Mail</h2>
+                            </div>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 20px;">
+                                <tr>
+                                    <td>
+                                        <div style="text-align: justify; margin-bottom: 15px; font-size: 14px; line-height: 1.5; color: #202020;">
+                                             {{ node.field_molecuul_en.value|raw }}
+                                        </div>
+                                        <div style="text-align: center;">
+                                             {% if node.field_molecuul_afbeelding.entity %}
+                                                <img src="{{ file_url(node.field_molecuul_afbeelding.entity.field_media_image.entity.uri.value) }}" alt="Molecule" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+                                             {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <div style="border: 7px solid #c88feb; padding: 15px; margin-bottom: 20px; background-color: #ffffff; text-align: center;">
+                                <h2 style="font-size: 22px; font-weight: bold; color: #202020; margin: 0;">Highlight of the Mail</h2>
+                            </div>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 20px;">
+                                <tr>
+                                    <td class="stack-column" valign="top" width="50%" style="width: 50%; vertical-align: top; text-align: justify; padding-right: 10px;">
+                                        <div style="font-size: 14px; line-height: 1.5; color: #202020;">
+                                            {{ node.field_highlight_en.value|raw }}
+                                        </div>
+                                    </td>
+                                    
+                                    <td class="spacer-col" width="20" style="width: 20px; font-size: 1px; line-height: 1px;"> </td>
+                                    
+                                    <td class="stack-column" valign="top" width="50%" style="width: 50%; vertical-align: top; text-align: center;">
+                                        {% if node.field_highlight_afbeelding.entity %}
+                                        <img src="{{ file_url(node.field_highlight_afbeelding.entity.field_media_image.entity.uri.value) }}" alt="Highlight" class="mobile-image" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td style="border-top: 5px double #c88feb; font-size: 1px; line-height: 1px;"> </td>
+                                </tr>
+                            </table>
+
+                            <div style="text-align: center; margin: 20px 0; color: #202020;">
+                                <p style="margin-top: 0;">We hope to have provided you with sufficient information.<br><br>
+                                Kind regards,<br><br>
+                                The Board</p>
+                            </div>
+
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #fafafa; padding: 20px; text-align: center; font-size: 12px; color: #656565;">
+                                <tr>
+                                    <td align="center" style="padding: 10px;">
+                                        <a href="mailto:mailacd@gmail.com?subject=Unsubscribe%20from%20weekly%20announcements" style="color: #c88feb;">Unsubscribe from mailing</a><br>
+                                        <em>Copyright © {{ "now"|date("Y") }} Amsterdams Chemisch Dispuut, All rights reserved</em><br>
+                                        You receive this mail because you are a member or a contributor of the ACD.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center">
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                                            <tr>
+                                                <td class="stack-column" valign="top" align="center" width="50%" style="font-size: 12px;">
+                                                    <span style="color:#c88feb"><strong>Address information:</strong></span><br>
+                                                    Amsterdams Chemisch Dispuut<br>
+                                                    Science Park 904 (Room A0.09)<br>
+                                                    1098 XH, Amsterdam<br>
+                                                    The Netherlands
+                                                </td>
+                                                <td class="stack-column" valign="top" align="center" width="50%" style="font-size: 12px;">
+                                                    <span style="color:#c88feb"><strong>Postal address:</strong></span><br>
+                                                    Amsterdams Chemisch Dispuut<br>
+                                                    Postbus 94214<br>
+                                                    1090 GE, Amsterdam<br>
+                                                    The Netherlands
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -9,26 +9,17 @@ use Drupal\views\Views;
 use Drupal\Core\Render\RenderContext;
 use Drupal\Core\Session\AccountInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Drupal\user\UserInterface;
+use Drupal\node\NodeInterface;
 
 class MailerForm extends FormBase {
 
-  /**
-   * The current user.
-   *
-   * @var \Drupal\Core\Session\AccountInterface
-   */
   protected $currentUser;
 
-  /**
-   * Constructs a new MailerForm.
-   */
   public function __construct(AccountInterface $current_user) {
     $this->currentUser = $current_user;
   }
 
-  /**
-   * {@inheritdoc}
-   */
   public static function create(ContainerInterface $container) {
     return new static(
       $container->get('current_user')
@@ -40,17 +31,19 @@ class MailerForm extends FormBase {
   }
 
   public function buildForm(array $form, FormStateInterface $form_state) {
+    // Load Node Types for the Content Selection
     $node_types = \Drupal::entityTypeManager()->getStorage('node_type')->loadMultiple();
     $options = [];
     foreach ($node_types as $node_type) {
       $options[$node_type->id()] = $node_type->label();
     }
 
-    $selected_type = $form_state->getValue('content_type') ?: key($options);
+    // Default selection
+    $selected_type = $form_state->getValue('content_type') ?: (key($options) ?: '');
 
     $form['content_type'] = [
       '#type' => 'select',
-      '#title' => $this->t('1. Select Content Type'),
+      '#title' => $this->t('1. Select Content Type to Send'),
       '#options' => $options,
       '#default_value' => $selected_type,
       '#ajax' => [
@@ -66,14 +59,16 @@ class MailerForm extends FormBase {
       '#attributes' => ['id' => 'entity-autocomplete-wrapper'],
     ];
 
+    $type_label = isset($options[$selected_type]) ? $options[$selected_type] : $this->t('Content');
     $form['entity_wrapper']['node_id'] = [
       '#type' => 'entity_autocomplete',
       '#target_type' => 'node',
       '#selection_settings' => ['target_bundles' => [$selected_type]],
-      '#title' => $this->t('2. Select the @type to send', ['@type' => $options[$selected_type]]),
+      '#title' => $this->t('2. Select the specific @type node', ['@type' => $type_label]),
       '#required' => TRUE,
     ];
 
+    // Load Views for Recipient Selection
     $views = Views::getEnabledViews();
     $view_options = [];
     foreach ($views as $view) {
@@ -85,6 +80,7 @@ class MailerForm extends FormBase {
       '#title' => $this->t('3. Select Recipient View'),
       '#options' => $view_options,
       '#required' => TRUE,
+      '#description' => $this->t('Select a View that lists Users OR "Newsletter Subscriber" nodes.'),
     ];
 
     $form['actions'] = [
@@ -115,12 +111,10 @@ class MailerForm extends FormBase {
     $nid = $form_state->getValue('node_id');
 
     // 1. HANDLE TEST EMAIL
-    if ($trigger['#parents'][0] === 'test_email') {
+    if (isset($trigger['#parents'][0]) && $trigger['#parents'][0] === 'test_email') {
       $test_email = $this->currentUser->getEmail();
-      $context = []; // Mock context
-      
+      $context = [];
       self::sendBatchEmail($test_email, $nid, $context);
-      
       $this->messenger()->addStatus($this->t('Test email sent to @email.', ['@email' => $test_email]));
       return;
     }
@@ -134,17 +128,30 @@ class MailerForm extends FormBase {
 
     $operations = [];
     foreach ($view->result as $row) {
-      $user = $row->_entity; 
-      if ($user && method_exists($user, 'getEmail') && !empty($user->getEmail())) {
+      $entity = $row->_entity; 
+      $to_email = NULL;
+
+      // Check for User
+      if ($entity instanceof UserInterface) {
+        $to_email = $entity->getEmail();
+      }
+      // Check for Subscriber Node
+      elseif ($entity instanceof NodeInterface && $entity->getType() === 'newsletter_subscriber') {
+        if ($entity->hasField('field_mail') && !$entity->get('field_mail')->isEmpty()) {
+           $to_email = $entity->get('field_mail')->value;
+        }
+      }
+
+      if ($to_email) {
         $operations[] = [
           '\Drupal\views_mailer\Form\MailerForm::sendBatchEmail',
-          [$user->getEmail(), $nid]
+          [$to_email, $nid]
         ];
       }
     }
 
     if (empty($operations)) {
-        $this->messenger()->addWarning($this->t('No recipients found.'));
+        $this->messenger()->addWarning($this->t('No recipients found in view.'));
         return;
     }
 
@@ -166,14 +173,25 @@ class MailerForm extends FormBase {
     $node = Node::load($nid);
     if (!$node) return;
 
+    // RENDER WITH OUR CUSTOM TEMPLATE
     $rendered_html = $renderer->executeInRenderContext(new RenderContext(), function () use ($node, $renderer) {
+      
+      // 1. Build the node content (fields, body, etc)
       $view_builder = \Drupal::entityTypeManager()->getViewBuilder('node');
-      $build = $view_builder->view($node, 'full'); 
+      $content = $view_builder->view($node, 'full');
+
+      // 2. Pass it to our module's template
+      $build = [
+        '#theme' => 'views_mailer_content',
+        '#node' => $node,
+        '#content' => $content,
+      ];
+
       return (string) $renderer->render($build);
     });
 
     $params = [
-      'subject' => '[TEST] ' . $node->getTitle(),
+      'subject' => $node->getTitle(),
       'message' => $rendered_html,
     ];
 
